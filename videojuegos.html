@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Videojuegos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        h1 {
+            color: #4a5568;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(56, 161, 105, 0.4);
+        }
+
+        .section {
+            margin-bottom: 40px;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .section h2 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #4a5568;
+            min-width: 120px;
+        }
+
+        input[type="text"], input[type="number"], select, textarea {
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 5px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #3182ce 0%, #2c5282 100%);
+        }
+
+        .results {
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            min-height: 100px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .game-card {
+            background: #f7fafc;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .game-card h4 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .game-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .info-item {
+            background: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .rating {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+
+        .price {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+
+        .no-results {
+            text-align: center;
+            color: #718096;
+            font-style: italic;
+            padding: 20px;
+        }
+
+        .flex-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .flex-item {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .form-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .form-group label {
+                min-width: auto;
+            }
+            
+            .flex-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎮 Gestor de Videojuegos</h1>
+            <a href="reseñas.html" class="nav-button">📝 Gestionar Reseñas</a>
+        </div>
+
+        <!-- Sección para mostrar todos los videojuegos -->
+        <div class="section">
+            <h2>📋 Todos los Videojuegos</h2>
+            <button onclick="mostrarTodosLosJuegos()" class="btn-info">Mostrar Todos los Juegos</button>
+            <div id="todosJuegos" class="results"></div>
+        </div>
+
+        <!-- Sección para agregar videojuego -->
+        <div class="section">
+            <h2>➕ Agregar Videojuego</h2>
+            <div class="flex-container">
+                <div class="flex-item">
+                    <div class="form-group">
+                        <label>ID:</label>
+                        <input type="number" id="nuevoId" placeholder="ID del juego">
+                    </div>
+                    <div class="form-group">
+                        <label>Título:</label>
+                        <input type="text" id="nuevoTitulo" placeholder="Título del juego">
+                    </div>
+                    <div class="form-group">
+                        <label>Género:</label>
+                        <input type="text" id="nuevoGenero" placeholder="Género del juego">
+                    </div>
+                    <div class="form-group">
+                        <label>Desarrollador:</label>
+                        <input type="text" id="nuevoDesarrollador" placeholder="Desarrollador">
+                    </div>
+                </div>
+                <div class="flex-item">
+                    <div class="form-group">
+                        <label>Año:</label>
+                        <input type="number" id="nuevoAño" placeholder="Año de lanzamiento">
+                    </div>
+                    <div class="form-group">
+                        <label>Plataforma:</label>
+                        <input type="text" id="nuevaPlataforma" placeholder="Plataformas">
+                    </div>
+                    <div class="form-group">
+                        <label>Precio:</label>
+                        <input type="number" id="nuevoPrecio" placeholder="Precio">
+                    </div>
+                    <div class="form-group">
+                        <label>Rating:</label>
+                        <input type="number" id="nuevoRating" step="0.1" placeholder="Rating">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Descripción:</label>
+                <textarea id="nuevaDescripcion" placeholder="Descripción del juego"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Estado:</label>
+                <select id="nuevoEstado">
+                    <option value="Digital">Digital</option>
+                    <option value="Físico">Físico</option>
+                </select>
+            </div>
+            <button onclick="agregarNuevoJuego()" class="btn-success">Agregar Juego</button>
+        </div>
+
+        <!-- Sección para buscar por ID -->
+        <div class="section">
+            <h2>🔍 Buscar Videojuego por ID</h2>
+            <div class="form-group">
+                <label>ID a buscar:</label>
+                <input type="number" id="buscarId" placeholder="Ingresa el ID">
+                <button onclick="buscarPorId()" class="btn-info">Buscar</button>
+            </div>
+            <div id="resultadoBusqueda" class="results"></div>
+        </div>
+
+        <!-- Sección para buscar por género -->
+        <div class="section">
+            <h2>🎯 Buscar por Género</h2>
+            <div class="form-group">
+                <label>Género:</label>
+                <input type="text" id="buscarGenero" placeholder="Ingresa el género">
+                <button onclick="buscarPorGenero()" class="btn-info">Buscar por Género</button>
+            </div>
+            <div id="resultadoGenero" class="results"></div>
+        </div>
+
+        <!-- Sección para actualizar videojuego -->
+        <div class="section">
+            <h2>✏️ Actualizar Videojuego</h2>
+            <div class="form-group">
+                <label>ID a actualizar:</label>
+                <input type="number" id="actualizarId" placeholder="ID del juego a actualizar">
+            </div>
+            <div class="flex-container">
+                <div class="flex-item">
+                    <div class="form-group">
+                        <label>Nuevo Título:</label>
+                        <input type="text" id="actualizarTitulo" placeholder="Nuevo título">
+                    </div>
+                    <div class="form-group">
+                        <label>Nuevo Género:</label>
+                        <input type="text" id="actualizarGenero" placeholder="Nuevo género">
+                    </div>
+                    <div class="form-group">
+                        <label>Nuevo Desarrollador:</label>
+                        <input type="text" id="actualizarDesarrollador" placeholder="Nuevo desarrollador">
+                    </div>
+                </div>
+                <div class="flex-item">
+                    <div class="form-group">
+                        <label>Nuevo Precio:</label>
+                        <input type="number" id="actualizarPrecio" placeholder="Nuevo precio">
+                    </div>
+                    <div class="form-group">
+                        <label>Nuevo Rating:</label>
+                        <input type="number" id="actualizarRating" step="0.1" placeholder="Nuevo rating">
+                    </div>
+                </div>
+            </div>
+            <button onclick="actualizarJuego()" class="btn-success">Actualizar Juego</button>
+            <div id="resultadoActualizacion" class="results"></div>
+        </div>
+
+        <!-- Sección para eliminar videojuego -->
+        <div class="section">
+            <h2>🗑️ Eliminar Videojuego</h2>
+            <div class="form-group">
+                <label>ID a eliminar:</label>
+                <input type="number" id="eliminarId" placeholder="ID del juego a eliminar">
+                <button onclick="eliminarJuego()" class="btn-danger">Eliminar Juego</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enlace al archivo JavaScript externo -->
+    <script type="module" src="dist/Script.js"></script>
+</body>
+</html>
